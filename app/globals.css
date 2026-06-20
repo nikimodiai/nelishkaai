@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Offset anchor targets so the sticky nav doesn't overlap headings */
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  @apply bg-navy-975 text-ink-200 antialiased;
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(46, 169, 232, 0.32);
+  color: #f6f8fc;
+}
+
+/* Logo-blue focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid #2ea9e8;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@layer base {
+  /* Headings default to the display face and tight tracking; components
+     still set size/weight, but this keeps stray headings on-brand. */
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink-50;
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* The one accent we reach for on text. */
+  .text-gradient-cyan {
+    @apply text-cyan-300;
+  }
+
+  /* Eyebrow label — consistent across every section heading. */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-caption font-600 uppercase tracking-[0.2em] text-cyan-300;
+  }
+
+  /* Very faint film grain to kill the flat-gradient look without
+     reading as "texture". Pure CSS, no asset, no layout cost. */
+  .noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Hairline divider that fades at both ends — used as section seams
+     so blocks stop blurring into one another. */
+  .seam {
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+  }
+}
