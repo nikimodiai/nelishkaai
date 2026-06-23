@@ -1,7 +1,7 @@
 export const site = {
   name: "Nelishka AI Solutions",
   shortName: "Nelishka",
-  domain: "nelishkai.in",
+  domain: "nelishkaai.in",
   email: "support@nelishkaai.in",
   swarnixUrl: "https://swarnixai.in/",
 } as const;
